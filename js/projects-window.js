@@ -409,12 +409,20 @@ function renderProjectDetail(slug) {
   const repoHtml =
     project.repoStatus === 'private'
       ? `<p class="proj-detail-repo-note">
-          This one's a school project I'm keeping out of a public repo —
-          reach out if you'd like to see the source.
+          ${
+            project.repoNote ??
+            `This one's a school project I'm keeping out of a public repo —
+          reach out if you'd like to see the source.`
+          }
         </p>`
       : `<button class="proj-detail-github-btn" type="button">
           View on GitHub
         </button>`;
+  const liveHtml = project.liveUrl
+    ? `<button class="proj-detail-github-btn proj-detail-live-btn" type="button">
+          Visit Live Site
+        </button>`
+    : '';
   const videoEmbedHtml = project.video?.youtube
     ? `<iframe
         class="proj-detail-video"
@@ -455,6 +463,7 @@ function renderProjectDetail(slug) {
         <h2>Tech Stack:</h2>
         <ul class="proj-detail-tech-list">${techHtml}</ul>
       </div>
+      ${liveHtml}
       ${repoHtml}
       ${videoSectionHtml}
       ${border}
@@ -463,7 +472,16 @@ function renderProjectDetail(slug) {
       </button>
     </div>`;
 
-  const githubBtn = projPageBody.querySelector('.proj-detail-github-btn');
+  const liveBtn = projPageBody.querySelector('.proj-detail-live-btn');
+  if (liveBtn) {
+    liveBtn.addEventListener('click', () => {
+      openExternalLinkConfirm(project.title, project.liveUrl);
+    });
+  }
+
+  const githubBtn = projPageBody.querySelector(
+    '.proj-detail-github-btn:not(.proj-detail-live-btn)'
+  );
   if (githubBtn) {
     githubBtn.addEventListener('click', () => {
       openExternalLinkConfirm(project.title, project.github);
