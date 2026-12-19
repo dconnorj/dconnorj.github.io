@@ -8,7 +8,43 @@
 // `repoStatus` is 'public' (shows a "View on GitHub" button linking to
 // `github`) or 'private' (shows a note instead — no `github` link needed).
 // Use 'private' for school projects you can't/won't put in a public repo.
+// An optional `repoNote` replaces the default private-repo message, and an
+// optional `liveUrl` adds a "Visit Live Site" button.
 export const projects = [
+  {
+    slug: 'minerva-scheduling',
+    title: 'Minerva Scheduling',
+    tags: ['full-stack', 'web', 'back-end'],
+    summary:
+      'Minerva Scheduling is a commissioned employee-scheduling platform, now in daily use by a 20-person workplace, with live-updating schedules, shift pickups, time-off requests, and an optimization solver that builds the week automatically.',
+    description:
+      "Minerva Scheduling is a production employee-scheduling app I was commissioned to design and build for a local workplace, where it's now used every day by a team of 20. Managers build the schedule in Day / Week / Month calendar views: adding, dragging, copying and reordering shifts, repeating a change across every future week, and reviewing exactly what's new, changed or removed before publishing — with full undo, including of a publish. Employees see their own shifts, pick up open shifts, request time off, and set their availability, and approved time off automatically turns their shifts into open shifts for others to claim. The standout feature is the schedule generator: it runs the HiGHS optimization solver, compiled to WebAssembly, in a background web worker right in the manager's browser, solving goal by goal — fill high-priority shifts, meet minimum days, minimize and evenly spread open shifts, then honor seniority and preferred days — and proving the result optimal. The backend runs on Supabase, with Postgres row-level security isolating each workplace's data, realtime sync between screens, and a full invite-based onboarding flow for businesses and employees. Edge functions driven by pg_cron deliver push and email notifications (via Resend) for schedule changes, reminders, and requests, and the app installs to the home screen as a PWA. It's deployed on Vercel with daily keep-alive jobs and encrypted automated database backups through GitHub Actions, and backed by unit, UI, database (pgTAP), and end-to-end edge function test suites.",
+    techStack: [
+      'TypeScript',
+      'React',
+      'Vite',
+      'Supabase',
+      'PostgreSQL',
+      'Row-Level Security',
+      'Edge Functions',
+      'pg_cron',
+      'HiGHS (WebAssembly)',
+      'Web Workers',
+      'PWA / Web Push',
+      'Resend',
+      'Vercel',
+      'GitHub Actions',
+      'Vitest',
+      'pgTAP',
+    ],
+    repoStatus: 'private',
+    repoNote:
+      "The source code for this one is private because Minerva Scheduling is a commercial product.",
+    github: null,
+    liveUrl: 'https://minervascheduling.com',
+    image: 'Res/project-page/minerva-logo.png',
+    video: null,
+  },
   {
     slug: 'portfolio-site',
     title: 'Connor Dalley XP',
